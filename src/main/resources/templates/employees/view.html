@@ -8,8 +8,13 @@
         <h1 class="h3 mb-0" th:text="${employee.employeeName}">Employee</h1>
         <div class="d-flex gap-2">
             <a class="btn btn-outline-secondary" th:href="@{/employees/{id}/edit(id=${employee.id})}" sec:authorize="!hasRole('EMPLOYEE')">Edit</a>
-            <a class="btn btn-primary" th:href="@{/payslips/new(employeeId=${employee.id})}" sec:authorize="!hasRole('EMPLOYEE')">Create Payslip</a>
+            <a class="btn btn-primary" th:if="${companyDetailsConfigured}" th:href="@{/payslips/new(employeeId=${employee.id})}" sec:authorize="!hasRole('EMPLOYEE')">Create Payslip</a>
+            <button class="btn btn-primary" th:unless="${companyDetailsConfigured}" sec:authorize="!hasRole('EMPLOYEE')" type="button" disabled>Create Payslip</button>
         </div>
+    </div>
+    <div class="alert alert-warning" th:unless="${companyDetailsConfigured}">
+        Company details must be set before creating payslips.
+        <a th:href="@{/settings/company}" sec:authorize="hasRole('SUPER_ADMIN')">Open company settings</a>
     </div>
     <div class="card mb-4">
         <div class="card-body row g-3">

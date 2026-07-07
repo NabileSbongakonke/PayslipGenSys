@@ -21,6 +21,21 @@ public class CompanySettingsService {
                 .orElseGet(this::createDefaultSettings);
     }
 
+    @Transactional
+    public boolean isConfigured() {
+        CompanySettings settings = getSettings();
+        return isRealValue(settings.getName(), companyProperties.name())
+                && isRealValue(settings.getAddressLine1(), companyProperties.addressLine1())
+                && isRealValue(settings.getProvince(), companyProperties.province())
+                && isRealValue(settings.getPostalCode(), companyProperties.postalCode());
+    }
+
+    public void requireConfigured() {
+        if (!isConfigured()) {
+            throw new IllegalStateException("Company details must be set before creating payslips.");
+        }
+    }
+
     public CompanySettingsForm toForm(CompanySettings settings) {
         CompanySettingsForm form = new CompanySettingsForm();
         form.setName(settings.getName());
@@ -54,5 +69,13 @@ public class CompanySettingsService {
 
     private String clean(String value) {
         return value == null ? null : value.trim();
+    }
+
+    private boolean isRealValue(String value, String defaultValue) {
+        String cleanedValue = clean(value);
+        String cleanedDefault = clean(defaultValue);
+        return cleanedValue != null
+                && !cleanedValue.isBlank()
+                && (cleanedDefault == null || !cleanedValue.equalsIgnoreCase(cleanedDefault));
     }
 }

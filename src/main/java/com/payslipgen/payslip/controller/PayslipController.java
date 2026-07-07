@@ -17,6 +17,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Controller;
 import org.springframework.ui.Model;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.servlet.mvc.support.RedirectAttributes;
 
 import java.time.LocalDate;
 import java.time.YearMonth;
@@ -34,11 +35,16 @@ public class PayslipController {
     @GetMapping
     public String list(Model model) {
         model.addAttribute("payslips", payslipService.findAllVisiblePayslips());
+        model.addAttribute("companyDetailsConfigured", companySettingsService.isConfigured());
         return "payslips/list";
     }
 
     @GetMapping("/new")
-    public String newPayslip(@RequestParam(required = false) Long employeeId, Model model) {
+    public String newPayslip(@RequestParam(required = false) Long employeeId, Model model, RedirectAttributes redirectAttributes) {
+        if (!companySettingsService.isConfigured()) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Company details must be set before creating payslips.");
+            return "redirect:/payslips";
+        }
         PayslipForm form = new PayslipForm();
         YearMonth now = YearMonth.now();
         form.setPaymentDate(LocalDate.now());
@@ -52,6 +58,14 @@ public class PayslipController {
 
     @PostMapping
     public String create(@ModelAttribute("form") PayslipForm form, @RequestParam String action, Model model) {
+        try {
+            companySettingsService.requireConfigured();
+        } catch (IllegalStateException ex) {
+            model.addAttribute("errorMessage", ex.getMessage());
+            model.addAttribute("form", form);
+            addFormModel(model, null);
+            return "payslips/form";
+        }
         Payslip payslip = toPayslip(form, null);
         if ("calculate".equals(action)) {
             calculationService.calculatePayslipTotals(payslip, form.isOverridePaye(), form.isOverrideUif());
@@ -112,7 +126,11 @@ public class PayslipController {
     }
 
     @PostMapping("/{id}/copy-next-month")
-    public String copyNextMonth(@PathVariable Long id) {
+    public String copyNextMonth(@PathVariable Long id, RedirectAttributes redirectAttributes) {
+        if (!companySettingsService.isConfigured()) {
+            redirectAttributes.addFlashAttribute("errorMessage", "Company details must be set before creating payslips.");
+            return "redirect:/payslips/" + id;
+        }
         Payslip copy = payslipService.copyPayslipToNextMonth(id);
         return "redirect:/payslips/" + copy.getId();
     }

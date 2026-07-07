@@ -1,6 +1,7 @@
 package com.payslipgen.payslip.controller;
 
 import com.payslipgen.payslip.entity.Employee;
+import com.payslipgen.payslip.service.CompanySettingsService;
 import com.payslipgen.payslip.service.EmployeeService;
 import org.springframework.dao.DataIntegrityViolationException;
 import com.payslipgen.payslip.service.PayslipService;
@@ -17,10 +18,12 @@ import org.springframework.web.bind.annotation.*;
 public class EmployeeController {
     private final EmployeeService employeeService;
     private final PayslipService payslipService;
+    private final CompanySettingsService companySettingsService;
 
     @GetMapping
     public String list(Model model) {
         model.addAttribute("employees", employeeService.findAllEmployees());
+        model.addAttribute("companyDetailsConfigured", companySettingsService.isConfigured());
         return "employees/list";
     }
 
@@ -49,6 +52,7 @@ public class EmployeeController {
         Employee employee = employeeService.findEmployeeById(id);
         model.addAttribute("employee", employee);
         model.addAttribute("payslips", payslipService.findPayslipsByEmployee(employee));
+        model.addAttribute("companyDetailsConfigured", companySettingsService.isConfigured());
         return "employees/view";
     }
 

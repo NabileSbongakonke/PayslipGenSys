@@ -27,6 +27,7 @@
             </form>
         </div>
     </div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}">There was a problem.</div>
 
     <section class="payslip-document">
         <div class="d-flex justify-content-between border-bottom pb-3 mb-4">

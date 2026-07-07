@@ -6,7 +6,13 @@
 <main class="container-fluid page-shell py-4">
     <div class="d-flex justify-content-between align-items-center mb-3">
         <h1 class="h3 mb-0">Payslips</h1>
-        <a class="btn btn-primary" th:href="@{/payslips/new}" sec:authorize="!hasRole('EMPLOYEE')">New Payslip</a>
+        <a class="btn btn-primary" th:if="${companyDetailsConfigured}" th:href="@{/payslips/new}" sec:authorize="!hasRole('EMPLOYEE')">New Payslip</a>
+        <button class="btn btn-primary" th:unless="${companyDetailsConfigured}" sec:authorize="!hasRole('EMPLOYEE')" type="button" disabled>New Payslip</button>
+    </div>
+    <div class="alert alert-danger" th:if="${errorMessage}" th:text="${errorMessage}">There was a problem.</div>
+    <div class="alert alert-warning" th:unless="${companyDetailsConfigured}">
+        Company details must be set before creating payslips.
+        <a th:href="@{/settings/company}" sec:authorize="hasRole('SUPER_ADMIN')">Open company settings</a>
     </div>
     <div class="card">
         <div class="table-responsive">
