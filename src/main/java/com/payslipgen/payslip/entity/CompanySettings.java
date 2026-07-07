@@ -5,7 +5,6 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.GeneratedValue;
 import jakarta.persistence.GenerationType;
 import jakarta.persistence.Id;
-import jakarta.validation.constraints.NotBlank;
 import lombok.Getter;
 import lombok.Setter;
 import org.hibernate.annotations.CreationTimestamp;
@@ -21,22 +20,14 @@ public class CompanySettings {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
-    @NotBlank
-    @Column(nullable = false)
     private String name;
 
-    @NotBlank
-    @Column(nullable = false)
     private String addressLine1;
 
     private String addressLine2;
 
-    @NotBlank
-    @Column(nullable = false)
     private String province;
 
-    @NotBlank
-    @Column(nullable = false)
     private String postalCode;
 
     @CreationTimestamp
