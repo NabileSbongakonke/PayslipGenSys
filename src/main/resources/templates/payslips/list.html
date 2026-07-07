@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Payslips')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main class="container-fluid page-shell py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Payslips</h1>
+        <a class="btn btn-primary" th:href="@{/payslips/new}" sec:authorize="!hasRole('EMPLOYEE')">New Payslip</a>
+    </div>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                <tr><th>Employee</th><th>Branch</th><th>Period</th><th>Payment Date</th><th>Status</th><th class="text-end">Gross</th><th class="text-end">Nett</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="payslip : ${payslips}">
+                    <td th:text="${payslip.employee.employeeName}">Employee</td>
+                    <td th:text="${payslip.employee.branch}">Branch</td>
+                    <td th:text="${payslip.payslipMonth + '/' + payslip.payslipYear}">3/2026</td>
+                    <td th:text="${payslip.paymentDate}">2026-03-31</td>
+                    <td><span class="badge status-badge" th:classappend="${payslip.status.name() == 'DRAFT'} ? ' text-bg-warning' : (${payslip.status.name() == 'FINALISED'} ? ' text-bg-info' : ' text-bg-success')" th:text="${payslip.status}">DRAFT</span></td>
+                    <td class="money-cell" th:text="${'R ' + #numbers.formatDecimal(payslip.grossSalary, 1, 'COMMA', 2, 'POINT')}">R 0.00</td>
+                    <td class="money-cell" th:text="${'R ' + #numbers.formatDecimal(payslip.nettPay, 1, 'COMMA', 2, 'POINT')}">R 0.00</td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/payslips/{id}(id=${payslip.id})}">View</a>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/payslips/{id}/edit(id=${payslip.id})}" sec:authorize="!hasRole('EMPLOYEE')">Edit</a>
+                        <a class="btn btn-sm btn-success" th:href="@{/payslips/{id}/download-pdf(id=${payslip.id})}">Download PDF</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

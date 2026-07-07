@@ -1,0 +1,36 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Employees')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main class="container-fluid page-shell py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Employees</h1>
+        <a class="btn btn-primary" th:href="@{/employees/new}" sec:authorize="!hasRole('EMPLOYEE')">New Employee</a>
+    </div>
+    <div class="card">
+        <div class="table-responsive">
+            <table class="table table-hover mb-0 align-middle">
+                <thead class="table-light">
+                <tr><th>Name</th><th>Known As</th><th>Branch</th><th>Job Title</th><th>Status</th><th></th></tr>
+                </thead>
+                <tbody>
+                <tr th:each="employee : ${employees}">
+                    <td th:text="${employee.employeeName}">Employee</td>
+                    <td th:text="${employee.knownAs}">Known</td>
+                    <td th:text="${employee.branch}">Branch</td>
+                    <td th:text="${employee.jobTitle}">Title</td>
+                    <td><span class="badge" th:classappend="${employee.active} ? ' text-bg-success' : ' text-bg-secondary'" th:text="${employee.active} ? 'Active' : 'Inactive'">Active</span></td>
+                    <td class="text-end">
+                        <a class="btn btn-sm btn-outline-primary" th:href="@{/employees/{id}(id=${employee.id})}">View</a>
+                        <a class="btn btn-sm btn-outline-secondary" th:href="@{/employees/{id}/edit(id=${employee.id})}" sec:authorize="!hasRole('EMPLOYEE')">Edit</a>
+                        <a class="btn btn-sm btn-success" th:href="@{/payslips/new(employeeId=${employee.id})}" sec:authorize="!hasRole('EMPLOYEE')">Create Payslip</a>
+                    </td>
+                </tr>
+                </tbody>
+            </table>
+        </div>
+    </div>
+</main>
+</body>
+</html>

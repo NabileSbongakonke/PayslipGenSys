@@ -1,0 +1,26 @@
+body {
+    background: #f5f7fb;
+}
+
+.navbar-brand {
+    font-weight: 700;
+}
+
+.page-shell {
+    max-width: 1180px;
+}
+
+.status-badge {
+    min-width: 86px;
+}
+
+.money-cell {
+    text-align: right;
+    white-space: nowrap;
+}
+
+.payslip-document {
+    background: #fff;
+    border: 1px solid #d9dee8;
+    padding: 32px;
+}

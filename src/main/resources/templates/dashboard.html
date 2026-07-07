@@ -1,0 +1,19 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('Dashboard')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main class="container-fluid page-shell py-4">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <h1 class="h3 mb-0">Dashboard</h1>
+    </div>
+    <div class="row g-3">
+        <div class="col-md"><div class="card"><div class="card-body"><div class="text-secondary">Total employees</div><div class="display-6" th:text="${summary.employees}">0</div></div></div></div>
+        <div class="col-md"><div class="card"><div class="card-body"><div class="text-secondary">Payslips this month</div><div class="display-6" th:text="${summary.generatedThisMonth}">0</div></div></div></div>
+        <div class="col-md"><div class="card"><div class="card-body"><div class="text-secondary">Draft payslips</div><div class="display-6" th:text="${summary.draft}">0</div></div></div></div>
+        <div class="col-md"><div class="card"><div class="card-body"><div class="text-secondary">Finalised payslips</div><div class="display-6" th:text="${summary.finalised}">0</div></div></div></div>
+        <div class="col-md"><div class="card"><div class="card-body"><div class="text-secondary">Paid payslips</div><div class="display-6" th:text="${summary.paid}">0</div></div></div></div>
+    </div>
+</main>
+</body>
+</html>

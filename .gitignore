@@ -1,0 +1,26 @@
+# Maven
+target/
+
+# Runtime files
+logs/
+*.log
+output/*
+uploads/*
+!output/.gitkeep
+!uploads/.gitkeep
+
+# Local configuration
+.env
+.env.*
+application-*.local.properties
+
+# IDE and OS files
+.idea/
+.vscode/
+*.iml
+.DS_Store
+Thumbs.db
+
+# Java
+hs_err_pid*
+replay_pid*

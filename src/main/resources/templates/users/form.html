@@ -1,0 +1,28 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+<head th:replace="~{fragments/layout :: head('User')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main class="container-fluid page-shell py-4">
+    <h1 class="h3 mb-3" th:text="${userId == null} ? 'New User' : 'Edit User'">User</h1>
+    <form class="card" th:object="${form}" th:action="${userId == null} ? @{/users} : @{/users/{id}(id=${userId})}" method="post">
+        <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+        <div class="card-body">
+            <div class="row g-3">
+                <div class="col-md-6"><label class="form-label">Username</label><input class="form-control" th:field="*{username}" required></div>
+                <div class="col-md-6"><label class="form-label">Password</label><input type="password" class="form-control" th:field="*{password}" th:required="${userId == null}"></div>
+                <div class="col-md-6"><label class="form-label">Full Name</label><input class="form-control" th:field="*{fullName}" required></div>
+                <div class="col-md-6"><label class="form-label">Role</label><select class="form-select" th:field="*{role}" required><option th:each="role : ${roles}" th:value="${role}" th:text="${role}">ROLE</option></select></div>
+                <div class="col-md-6"><label class="form-label">Branch</label><input class="form-control" th:field="*{branch}"></div>
+                <div class="col-md-6"><label class="form-label">Employee ID</label><input type="number" class="form-control" th:field="*{employeeId}"></div>
+                <div class="col-12"><div class="form-check"><input class="form-check-input" type="checkbox" th:field="*{active}"><label class="form-check-label">Active</label></div></div>
+            </div>
+        </div>
+        <div class="card-footer d-flex justify-content-end gap-2">
+            <a class="btn btn-outline-secondary" th:href="@{/users}">Cancel</a>
+            <button class="btn btn-primary" type="submit">Save</button>
+        </div>
+    </form>
+</main>
+</body>
+</html>

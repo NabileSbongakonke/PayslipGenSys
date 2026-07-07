@@ -1,0 +1,68 @@
+<html xmlns="http://www.w3.org/1999/xhtml" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="utf-8" />
+    <style>
+        body { font-family: Arial, sans-serif; color: #111827; font-size: 12px; }
+        .header { border-bottom: 2px solid #111827; padding-bottom: 14px; margin-bottom: 22px; }
+        .company { font-size: 20px; font-weight: bold; }
+        .muted { color: #4b5563; }
+        .grid { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+        .grid td { width: 25%; padding: 6px 0; vertical-align: top; }
+        table.lines { width: 100%; border-collapse: collapse; margin-bottom: 18px; }
+        table.lines th, table.lines td { border: 1px solid #d1d5db; padding: 8px; }
+        table.lines th { background: #f3f4f6; text-align: left; }
+        .money { text-align: right; }
+        .net { border-top: 2px solid #111827; text-align: right; padding-top: 14px; font-size: 18px; font-weight: bold; }
+        .columns { width: 100%; }
+        .columns td { width: 50%; vertical-align: top; padding-right: 10px; }
+    </style>
+</head>
+<body>
+<div class="header">
+    <div class="company" th:text="${company.name()}">Sicelinkosi Funeral Group</div>
+    <div class="muted" th:text="${company.addressLine1()}">Erf 33 Main Street</div>
+    <div class="muted" th:text="${company.addressLine2() + ', ' + company.province() + ', ' + company.postalCode()}">Flagstaff</div>
+</div>
+
+<table class="grid">
+    <tr>
+        <td><strong>Employee</strong><br /><span th:text="${payslip.employee.employeeName}">Employee</span></td>
+        <td><strong>Branch</strong><br /><span th:text="${payslip.employee.branch}">Branch</span></td>
+        <td><strong>Job Title</strong><br /><span th:text="${payslip.employee.jobTitle}">Title</span></td>
+        <td><strong>Payment Date</strong><br /><span th:text="${payslip.paymentDate}">Date</span></td>
+    </tr>
+    <tr>
+        <td><strong>Period</strong><br /><span th:text="${payslip.payslipMonth + '/' + payslip.payslipYear}">3/2026</span></td>
+        <td><strong>Tax Year</strong><br /><span th:text="${payslip.taxYear}">2027</span></td>
+        <td><strong>Status</strong><br /><span th:text="${payslip.status}">DRAFT</span></td>
+        <td><strong>Cost to Company</strong><br /><span th:text="${'R ' + #numbers.formatDecimal(payslip.costToCompany, 1, 'COMMA', 2, 'POINT')}">R 0.00</span></td>
+    </tr>
+</table>
+
+<table class="columns">
+    <tr>
+        <td>
+            <table class="lines">
+                <thead><tr><th>Earnings</th><th class="money">Amount</th></tr></thead>
+                <tbody>
+                <tr><td>Gross Salary</td><td class="money" th:text="${'R ' + #numbers.formatDecimal(payslip.grossSalary, 1, 'COMMA', 2, 'POINT')}">R 0.00</td></tr>
+                <tr><th>Total Earnings</th><th class="money" th:text="${'R ' + #numbers.formatDecimal(payslip.totalEarnings, 1, 'COMMA', 2, 'POINT')}">R 0.00</th></tr>
+                </tbody>
+            </table>
+        </td>
+        <td>
+            <table class="lines">
+                <thead><tr><th>Deductions</th><th class="money">Amount</th></tr></thead>
+                <tbody>
+                <tr><td>PAYE</td><td class="money" th:text="${'R ' + #numbers.formatDecimal(payslip.paye, 1, 'COMMA', 2, 'POINT')}">R 0.00</td></tr>
+                <tr><td>UIF</td><td class="money" th:text="${'R ' + #numbers.formatDecimal(payslip.uif, 1, 'COMMA', 2, 'POINT')}">R 0.00</td></tr>
+                <tr><th>Total Deductions</th><th class="money" th:text="${'R ' + #numbers.formatDecimal(payslip.totalDeductions, 1, 'COMMA', 2, 'POINT')}">R 0.00</th></tr>
+                </tbody>
+            </table>
+        </td>
+    </tr>
+</table>
+
+<div class="net">Net Pay: <span th:text="${'R ' + #numbers.formatDecimal(payslip.nettPay, 1, 'COMMA', 2, 'POINT')}">R 0.00</span></div>
+</body>
+</html>

@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org" xmlns:sec="http://www.thymeleaf.org/extras/spring-security">
+<head th:replace="~{fragments/layout :: head('Payslip Details')}"></head>
+<body>
+<div th:replace="~{fragments/layout :: nav}"></div>
+<main class="container-fluid page-shell py-4">
+    <div class="d-flex justify-content-between align-items-center mb-3">
+        <h1 class="h3 mb-0">Payslip</h1>
+        <div class="d-flex gap-2">
+            <a class="btn btn-outline-secondary" th:href="@{/payslips/{id}/edit(id=${payslip.id})}" sec:authorize="!hasRole('EMPLOYEE')">Edit</a>
+            <form th:action="@{/payslips/{id}/copy-next-month(id=${payslip.id})}" method="post" sec:authorize="!hasRole('EMPLOYEE')">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="btn btn-outline-primary" type="submit">Copy to Next Month</button>
+            </form>
+            <form th:action="@{/payslips/{id}/finalise(id=${payslip.id})}" method="post" sec:authorize="!hasRole('EMPLOYEE')">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="btn btn-success" type="submit">Finalise</button>
+            </form>
+            <form th:action="@{/payslips/{id}/mark-paid(id=${payslip.id})}" method="post" sec:authorize="!hasRole('EMPLOYEE')">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="btn btn-dark" type="submit">Mark as Paid</button>
+            </form>
+            <a class="btn btn-primary" th:href="@{/payslips/{id}/download-pdf(id=${payslip.id})}">Download PDF</a>
+            <form th:action="@{/payslips/{id}/delete(id=${payslip.id})}" method="post" sec:authorize="hasRole('SUPER_ADMIN')">
+                <input type="hidden" th:name="${_csrf.parameterName}" th:value="${_csrf.token}">
+                <button class="btn btn-outline-danger" type="submit">Delete</button>
+            </form>
+        </div>
+    </div>
+
+    <section class="payslip-document">
+        <div class="d-flex justify-content-between border-bottom pb-3 mb-4">
+            <div>
+                <h2 class="h4 mb-1">Sicelinkosi Funeral Group</h2>
+                <div class="text-secondary">Erf 33 Main Street, Flagstaff</div>
+                <div class="text-secondary">Eastern Cape, 4810</div>
+            </div>
+            <div class="text-end">
+                <span class="badge status-badge" th:classappend="${payslip.status.name() == 'DRAFT'} ? ' text-bg-warning' : (${payslip.status.name() == 'FINALISED'} ? ' text-bg-info' : ' text-bg-success')" th:text="${payslip.status}">DRAFT</span>
+                <div class="mt-2" th:text="${'Period: ' + payslip.payslipMonth + '/' + payslip.payslipYear}">Period</div>
+            </div>
+        </div>
+
+        <div class="row g-3 mb-4">
+            <div class="col-md-3"><div class="text-secondary">Employee</div><div th:text="${payslip.employee.employeeName}">Employee</div></div>
+            <div class="col-md-3"><div class="text-secondary">Branch</div><div th:text="${payslip.employee.branch}">Branch</div></div>
+            <div class="col-md-3"><div class="text-secondary">Job Title</div><div th:text="${payslip.employee.jobTitle}">Title</div></div>
+            <div class="col-md-3"><div class="text-secondary">Payment Date</div><div th:text="${payslip.paymentDate}">Date</div></div>
+        </div>
+
+        <div class="row g-4">
+            <div class="col-md-6">
+                <h3 class="h5">Earnings</h3>
+                <table class="table"><tbody>
+                <tr><td>Gross Salary</td><td class="money-cell" th:text="${'R ' + #numbers.formatDecimal(payslip.grossSalary, 1, 'COMMA', 2, 'POINT')}">R 0.00</td></tr>
+                <tr class="table-light"><th>Total Earnings</th><th class="money-cell" th:text="${'R ' + #numbers.formatDecimal(payslip.totalEarnings, 1, 'COMMA', 2, 'POINT')}">R 0.00</th></tr>
+                </tbody></table>
+            </div>
+            <div class="col-md-6">
+                <h3 class="h5">Deductions</h3>
+                <table class="table"><tbody>
+                <tr><td>PAYE</td><td class="money-cell" th:text="${'R ' + #numbers.formatDecimal(payslip.paye, 1, 'COMMA', 2, 'POINT')}">R 0.00</td></tr>
+                <tr><td>UIF</td><td class="money-cell" th:text="${'R ' + #numbers.formatDecimal(payslip.uif, 1, 'COMMA', 2, 'POINT')}">R 0.00</td></tr>
+                <tr class="table-light"><th>Total Deductions</th><th class="money-cell" th:text="${'R ' + #numbers.formatDecimal(payslip.totalDeductions, 1, 'COMMA', 2, 'POINT')}">R 0.00</th></tr>
+                </tbody></table>
+            </div>
+        </div>
+        <div class="text-end border-top pt-3">
+            <div class="text-secondary">Nett Pay</div>
+            <div class="display-6" th:text="${'R ' + #numbers.formatDecimal(payslip.nettPay, 1, 'COMMA', 2, 'POINT')}">R 0.00</div>
+        </div>
+    </section>
+</main>
+</body>
+</html>
