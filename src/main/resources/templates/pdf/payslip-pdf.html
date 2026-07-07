@@ -19,9 +19,10 @@
 </head>
 <body>
 <div class="header">
-    <div class="company" th:text="${company.name()}">Sicelinkosi Funeral Group</div>
-    <div class="muted" th:text="${company.addressLine1()}">Erf 33 Main Street</div>
-    <div class="muted" th:text="${company.addressLine2() + ', ' + company.province() + ', ' + company.postalCode()}">Flagstaff</div>
+    <div class="company" th:text="${company.name}">Company Name</div>
+    <div class="muted" th:text="${company.addressLine1}">Address Line 1</div>
+    <div class="muted" th:if="${company.addressLine2 != null and !company.addressLine2.isBlank()}" th:text="${company.addressLine2}">Address Line 2</div>
+    <div class="muted" th:text="${company.province + ', ' + company.postalCode}">Province, Postal Code</div>
 </div>
 
 <table class="grid">

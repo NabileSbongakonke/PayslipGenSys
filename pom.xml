@@ -10,11 +10,11 @@
         <relativePath/>
     </parent>
 
-    <groupId>com.sicelinkosi</groupId>
-    <artifactId>payslip-management</artifactId>
+    <groupId>com.payslipgen</groupId>
+    <artifactId>payslip-gen</artifactId>
     <version>0.0.1-SNAPSHOT</version>
-    <name>Payslip Management</name>
-    <description>Sicelinkosi Funeral Group payslip management system</description>
+    <name>Payslip Gen</name>
+    <description>Payslip generation and management system</description>
 
     <properties>
         <java.version>17</java.version>

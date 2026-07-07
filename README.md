@@ -1,6 +1,6 @@
-# Payslip Management System
+# Payslip Gen
 
-Spring Boot application for managing employees, users, payslips, South African payroll deductions, and payslip PDF downloads for Sicelinkosi Funeral Group.
+Spring Boot application for managing employees, users, payslips, South African payroll deductions, and payslip PDF downloads.
 
 ## Features
 
@@ -8,6 +8,7 @@ Spring Boot application for managing employees, users, payslips, South African p
 - Employee management
 - Payslip capture, editing, status tracking, and PDF download
 - Dashboard totals for employees and payslip statuses
+- Admin-editable company name and address for payslip output
 - South African PAYE and UIF calculation support for the 2027 tax year
 - Local H2 profile for development and MySQL configuration for normal runs
 
@@ -25,7 +26,7 @@ Spring Boot application for managing employees, users, payslips, South African p
 ## Project Structure
 
 ```text
-src/main/java/com/sicelinkosi/payslip/
+src/main/java/com/payslipgen/payslip/
   config/        Application configuration and seed data
   controller/    MVC controllers
   dto/           Form and dashboard DTOs

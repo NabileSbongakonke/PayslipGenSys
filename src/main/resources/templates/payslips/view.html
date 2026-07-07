@@ -31,9 +31,10 @@
     <section class="payslip-document">
         <div class="d-flex justify-content-between border-bottom pb-3 mb-4">
             <div>
-                <h2 class="h4 mb-1">Sicelinkosi Funeral Group</h2>
-                <div class="text-secondary">Erf 33 Main Street, Flagstaff</div>
-                <div class="text-secondary">Eastern Cape, 4810</div>
+                <h2 class="h4 mb-1" th:text="${company.name}">Company Name</h2>
+                <div class="text-secondary" th:text="${company.addressLine1}">Address Line 1</div>
+                <div class="text-secondary" th:if="${company.addressLine2 != null and !company.addressLine2.isBlank()}" th:text="${company.addressLine2}">Address Line 2</div>
+                <div class="text-secondary" th:text="${company.province + ', ' + company.postalCode}">Province, Postal Code</div>
             </div>
             <div class="text-end">
                 <span class="badge status-badge" th:classappend="${payslip.status.name() == 'DRAFT'} ? ' text-bg-warning' : (${payslip.status.name() == 'FINALISED'} ? ' text-bg-info' : ' text-bg-success')" th:text="${payslip.status}">DRAFT</span>
